@@ -1,4 +1,4 @@
-name: Foundation CI
+name: SlotShare CI
 on:
   push:
     branches: [main]
@@ -24,5 +24,7 @@ jobs:
       - run: npm run setup:env
       - run: npm run db:up
       - run: npm run db:smoke
+      - run: npm run db:test:disposable
+      - run: npm run db:verify
       - if: always()
         run: docker compose down --volumes

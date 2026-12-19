@@ -1,6 +1,6 @@
 {
   "name": "slotshare",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "CIT310 specialist appointment and slot recovery academic demonstrator",
   "packageManager": "npm@11.21.3",
@@ -28,7 +28,13 @@
     "contract:check": "node scripts/check-contract.mjs",
     "verify": "npm run preflight && npm run lint && npm run typecheck && npm run test && npm run build && npm run contract:check && node scripts/smoke-http.mjs",
     "test:browser": "playwright test",
-    "db:smoke:native": "npm run build:packages && node scripts/local-pg-smoke.mjs"
+    "db:smoke:native": "npm run build:packages && node scripts/local-pg-smoke.mjs",
+    "db:migrate": "npm run build:packages && node --env-file=.env scripts/db-migrate.mjs",
+    "db:seed": "node --env-file=.env scripts/db-seed.mjs",
+    "db:verify": "npm run build:packages && node --env-file=.env scripts/db-verify.mjs",
+    "db:test:native": "npm run build:packages && node scripts/db-integration-native.mjs",
+    "db:test:disposable": "npm run build:packages && node --env-file=.env scripts/db-integration.mjs --disposable-fixture-db",
+    "db:schema:native": "npm run build -w @slotshare/config && node scripts/db-schema-native.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

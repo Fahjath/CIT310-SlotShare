@@ -1,56 +1,59 @@
 # SlotShare — CIT310
 
-Phase 04, Step 4.1 development foundation, v0.1.0. A synthetic-data-only academic specialist appointment and cancellation-slot recovery demonstrator.
+Phase 04, Step 4.2 database implementation, v0.2.0. Synthetic-data-only academic specialist appointment and cancellation-slot recovery demonstrator.
 
-**Scope now:** actual React/Vite + NestJS application shell and public liveness route. The UI checks the real API and supports English/Tamil. Login, booking, consent, ranking, recovery, notifications, analytics, database business tables and real queue execution are NOT implemented at this step. The approved OpenAPI 1.1.0 remains the target (1/91 routes implemented).
+**Scope now:** working React/Vite + NestJS bilingual application shell, public liveness route, migrated PostgreSQL schemas, typed Drizzle mappings, restricted runtime grants, deterministic demo fixtures and real database verification. Business HTTP routes, login, booking services, recovery worker, notification delivery, simulation execution and dashboards are still upcoming. Approved OpenAPI 1.1.0 is the target (1/91 routes implemented).
 
-## Run on a team member's computer
+## Start the team development environment
 
-- Install Git, Node.js 24.24.0 (see .nvmrc) and npm 11.21.3; install Docker/Compose only for the database environment. Node/npm are exact pins; check compatibility before upgrading.
-- If using the delivered Git bundle, clone it using Git: git clone SlotShare_Phase04_Development_Foundation_v0.1.0.bundle slotshare ; cd slotshare. If using the source directory in the ZIP, open a terminal in slotshare.
-- Run the following commands:
+Install Git, Node.js 24.24.0 (see .nvmrc), npm 11.21.3 and Docker/Compose. Clone the included Git bundle (`git clone SlotShare_Phase04_Database_Implementation_v0.2.0.bundle slotshare`), or open the source directory in the ZIP.
 
-    npm ci
-    npm run preflight
-    npm run setup:env
-    npm run verify
-    npm run dev
+```sh
+npm ci
+npm run preflight
+npm run setup:env
+npm run verify
+npm run db:up
+npm run db:migrate
+npm run db:seed
+npm run db:verify
+npm run db:smoke
+npm run dev
+```
 
-Open http://127.0.0.1:5173 in the browser. The Vite server proxies /api to http://127.0.0.1:3000. The API liveness check is GET http://127.0.0.1:3000/api/v1/health/live and returns only {"status":"OK"}. This status is not database readiness or booking availability. Ctrl+C stops the local dev processes.
+Open http://127.0.0.1:5173. Vite proxies /api to http://127.0.0.1:3000. GET /api/v1/health/live returns `{"status":"OK"}` (liveness only, not DB readiness). Ctrl+C stops the application. Run `npm run db:down` to stop the databases while preserving volumes. Do not delete volumes containing work. A populated .env is private and ignored; no credentials are distributed.
 
-The running shell does not require database started yet; the next step will implement database-backed workflows. For the local database environment:
+The database containers use PostgreSQL 18.7 with separate instances, networks, volumes, runtime roles and passwords. Ports 55432/55433 bind to loopback. Admin credentials are used only by migration, seed and administrative verification scripts. Runtime clients receive scoped SELECT/INSERT/UPDATE and narrowly allowed maintenance DELETE privileges. They do not own domain schema or migration metadata. Both admin and runtime endpoints are validated as local PostgreSQL 18 connections. The native SQL migrations are the schema authority; never run the baseline design SQL directly or use Drizzle Kit push.
 
-    npm run db:up
-    npm run db:smoke
-    npm run db:down
+## Database development
 
-The Compose recipe uses PostgreSQL 18.7 with separate instances, runtime users, distinct generated passwords, ports 55432/55433, networks and volumes. PostgreSQL 18 data volumes mount at /var/lib/postgresql. Runtime users are non-superuser CONNECT-only initial roles; table/sequence grants will be added in Step 4.2. No data migrations run automatically. Docker was not available for local Compose execution; actual PostgreSQL 18.7 native instances were used for the same Drizzle connection/credential boundary probes. The CI job will verify the Compose path when run remotely.
-
-For browser verification after npm run build:
-
-    npx playwright install chromium
-    npm run test:browser
-
-Linux/native alternative if Docker unavailable: set PG_BIN_DIR to a trusted compatible PostgreSQL 18 binary directory and run npm run db:smoke:native. This creates two temp clusters on ephemeral loopback ports and removes them after success, no app migrations. Only non-root execution is supported.
+- Migrations: `packages/db/migrations/{operational,simulation}/0001_schema.sql` and `0002_runtime_grants.sql`. SHA-256 journal, one transaction per scope invocation, serialized advisory lock, refuses modified or missing migration history. Future migrations append sequential filenames; do not edit already-applied SQL. Separate databases intentionally do not share a distributed transaction.
+- ORM: `packages/db/src/schema/{operational,simulation}.ts`. Typed table/view/column/PK/default/identity mappings generated from PostgreSQL catalogs. Native SQL owns all foreign keys, checks, exclusion constraints, indexes and grants. Regenerate in disposable native clusters using `npm run db:schema:native` and review diffs.
+- Fixtures: `scripts/database/seed.mjs` creates one deterministic, fixed-clock fixture version. The seed requires a migrated, empty database; repeats skip the recorded checksum; changed fixture or untracked data refuses. All identifiers/names/addresses are fictional; accounts are inactive with unusable hashes, no sessions or external email delivery. The synthetic fixture clock is 2027-01-11 09:00 Asia/Colombo, not wall clock. Pending FIFO/FAIR paired runs are inputs only. Login test accounts will be set up separately in Step 4.3.
+- `npm run db:verify` checks the migrated schema and exact initial fixture scenario (run before domain/user data changes). It is not a general production health check.
+- `npm run db:test:disposable` is for **disposable synthetic test databases only**. It intentionally introduces bad migrations, invalid writes and concurrent temporary bookings; never run it against a persistent development or clinical database. In CI, run on fresh disposable Compose volumes.
+- Linux/macOS native alternative: set PG_BIN_DIR to a trusted PostgreSQL 18 binary directory (and its library path if needed), as a non-root user. Run `npm run db:test:native`. It creates two throwaway instances on ephemeral loopback ports, performs all tests including cold physical copy/restore to fresh test instance ports, and cleans them up. No native PostgreSQL distribution or data directory is included in the archive. `npm run db:smoke:native` remains the older connection-only probe.
+- Backups tested here are clean-shutdown physical copies within compatible PostgreSQL 18.7 test environments. Production point-in-time recovery and offsite retention are outside the current gate.
 
 ## Repository structure
 
 | Path | Responsibility |
 |---|---|
-| apps/web | React/Vite frontend and en/ta shell |
+| apps/web | React/Vite frontend, English/Tamil shell |
 | apps/api | NestJS HTTP application, liveness only |
-| apps/worker | Separate inactive pg-boss client factories, no queue starts |
+| apps/worker | Independent inactive pg-boss factories; no queue execution |
 | packages/contracts | Shared URL, locale, role and liveness types |
-| packages/config | Validated local environment config, distinct DB connection guard |
-| packages/db | Drizzle + node-postgres connection and identity probe |
+| packages/config | Local endpoint validation |
+| packages/db | Drizzle typed schema, native migrations, connections |
 | packages/i18n | Versioned en/ta translation resources |
+| scripts/database | Native migration, fixture, catalog verification and integration test code |
 | infra/postgres | Local development role bootstrap |
-| docs/baseline | Immutable design reference SQL, API contract, trace and change register |
-| docs/verification | Step 4.1 test evidence and decisions |
-| .github/workflows | CI recipe (not remotely triggered here) |
+| docs/baseline | Immutable approved references and trace |
+| docs/verification | Step 4.1/4.2 evidence |
+| .github/workflows | CI recipe; remote execution not observed here |
 
-## Working agreement
+## Team working agreement
 
-Main is the local baseline. Team members use feature branches (feature/Mxx-short-description), pull requests, code review (at least one other member) and green CI before merging when a shared private repository exists. Never publish credentials, health records, logs containing PII, or .env. Generated .env is ignored and mode 0600 in this Linux workspace; example contains blank values. Keep dependency changes exact and commit the npm lockfile. Do not apply reference SQL in docs/baseline as a migration; Step 4.2 translates that baseline to reviewed native SQL migration(s) and applies them to fresh synthetic databases. Member 1 leads platform/identity/security; Member 2 leads domain/DB/workflows; Member 3 leads bilingual UI/evaluation/quality. Review cross-boundary changes together.
+Main is the local baseline. Use feature branches, pull requests, at least one peer reviewer and green CI once a shared private Git remote is provisioned. Member 1 leads platform/identity/security, Member 2 domain/database/recovery, Member 3 bilingual UI/evaluation/quality. Review cross-boundary changes together. Never commit populated environments, real health records or secrets. No new dependencies were added for Step 4.2. Exact npm lockfile remains the source of reproducible installations.
 
-The CI workflow checks install, lint, typecheck, unit tests, real HTTP, build, audit, Chromium and Docker-backed database smoke. Publishing, remote branch protections, CD/hosting, all remaining business routes and production security are not part of 4.1. See docs/verification/step-4.1.md.
+Before a later deployment, build and review actual API authorization, consent locking/revalidation, release and recovery transactions, expiry/retry, and queue-schema provisioning; current database constraints do not replace these service rules. Evidence is local academic development evidence, not clinical stakeholder approval or production readiness.

@@ -10,4 +10,4 @@ assert.deepEqual(spec.components.schemas.Health.properties.status.enum,['OK','DE
 assert.equal(spec.components.schemas.Health.additionalProperties,false);
 assert.equal(ROLE_CODES.length,5);
 assert.equal(Object.values(spec.paths).reduce((a,v)=>a+Object.keys(v).length,0),91);
-console.log('PASS canonical contract v1.1.0 snapshot, public liveness route and 91-operation inventory. Step 4.1 implements 1/91 routes.');
+console.log('PASS canonical contract v1.1.0 snapshot, public liveness route and 91-operation inventory. Current implementation exposes 1/91 routes.');
