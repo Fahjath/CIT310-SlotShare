@@ -1,0 +1,43 @@
+{
+  "name": "slotshare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CIT310 specialist appointment and slot recovery academic demonstrator",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": ">=24.24.0 <25",
+    "npm": ">=11.21.3 <12"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "preflight": "node scripts/preflight.mjs",
+    "setup:env": "node scripts/setup-env.mjs",
+    "build:packages": "npm run build -w @slotshare/contracts && npm run build -w @slotshare/config && npm run build -w @slotshare/i18n && npm run build -w @slotshare/db",
+    "build": "npm run build:packages && npm run build -w @slotshare/api && npm run build -w @slotshare/worker && npm run build -w @slotshare/web",
+    "typecheck": "npm run build:packages && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "npm run build:packages && vitest run",
+    "dev": "npm run build:packages && concurrently --kill-others-on-fail -n API,WEB \"npm run dev -w @slotshare/api\" \"npm run dev -w @slotshare/web\"",
+    "start:api": "npm run start -w @slotshare/api",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:smoke": "npm run build:packages && node --env-file=.env scripts/db-smoke.mjs",
+    "contract:check": "node scripts/check-contract.mjs",
+    "verify": "npm run preflight && npm run lint && npm run typecheck && npm run test && npm run build && npm run contract:check && node scripts/smoke-http.mjs",
+    "test:browser": "playwright test",
+    "db:smoke:native": "npm run build:packages && node scripts/local-pg-smoke.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "concurrently": "10.1.0",
+    "eslint": "10.17.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

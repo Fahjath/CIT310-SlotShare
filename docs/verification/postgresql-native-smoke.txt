@@ -1,0 +1,4 @@
+Temporary native server: postgres (PostgreSQL) 18.7
+PASS Drizzle PostgreSQL 180007 slotshare_operational with non-superuser slotshare_op_app
+PASS Drizzle PostgreSQL 180007 slotshare_simulation with non-superuser slotshare_sim_app
+PASS operational and simulation runtime credentials rejected across instances

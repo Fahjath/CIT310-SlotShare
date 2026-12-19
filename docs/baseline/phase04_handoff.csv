@@ -1,0 +1,8 @@
+gate,implementation_order,deliverable,acceptance_evidence,owner_focus
+G01,4.1,Repository and tooling; dependency lockfiles and environments,Reproducible build lint typecheck and CI; compatible pinned stack; no secrets,Member 1 with all
+G02,4.2,Drizzle schema migrations and synthetic fixture seed,Fresh separate PostgreSQL schemas and grants; constraints and rollback/restore tests,Members 1 and 2
+G03,4.3,Identity catalog patient localization and permissions,Session and role/org scope negative tests; en/ta parity; consent and EO tests,Members 1 and 3
+G04,4.4,Availability capacity ledger appointments and review,Native exclusion constraint and concurrency tests; complete lifecycle; original booking preserved,Member 2 with 3
+G05,4.5,Waitlist recovery ranking offers outbox notification,All hard constraints and consent; atomic recovery; worker restart; no duplicate effects,Member 2 with 1
+G06,4.6,Operational metrics isolated simulation UI integration,Paired seeded FIFO/fair evaluation; no operational cross-write; bilingual dashboards,Member 3 with 1/2
+G07,4.7,Implementation integration and code review,Contract generation/lint; acceptance coverage; defects and evidence; transition to formal testing phase,All
