@@ -1,0 +1,2 @@
+verification_id,security_control,test_scenario,expected_result,original_design_status
+V21,SC-13,"Simulation attempts operational DB connection, real input or real email.","Separate credential failure; reject inputs; no operational writes or messages.",PLANNED_NOT_EXECUTED
