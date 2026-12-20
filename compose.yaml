@@ -41,6 +41,6 @@ volumes:
   sim_data:
 networks:
   operational_net:
-    internal: true
+    driver: bridge
   simulation_net:
-    internal: true
+    driver: bridge
