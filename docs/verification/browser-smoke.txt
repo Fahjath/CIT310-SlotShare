@@ -1,0 +1,23 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 test:browser
+> playwright test
+
+[WebServer] (node:31) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:53) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:87) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 apps/web/e2e/foundation.spec.ts:2:1 › same-origin API succeeds and page identifies synthetic preview (198ms)
+  ✓  2 apps/web/e2e/foundation.spec.ts:9:1 › Tamil preference persists across reload with identical live status (377ms)
+  ✓  3 apps/web/e2e/foundation.spec.ts:20:1 › offline indication is actionable and retry recovers (186ms)
+  ✓  4 apps/web/e2e/foundation.spec.ts:28:1 › mobile viewport has no horizontal overflow in either locale (180ms)
+
+  4 passed (3.7s)

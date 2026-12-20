@@ -1,0 +1,46 @@
+name: slotshare
+services:
+  operational:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: slotshare_op_admin
+      POSTGRES_PASSWORD: ${OP_ADMIN_PASSWORD:?Run npm run setup:env}
+      POSTGRES_DB: slotshare_operational
+      APP_USER: slotshare_op_app
+      APP_PASSWORD: ${OP_APP_PASSWORD:?Run npm run setup:env}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes:
+      - op_data:/var/lib/postgresql
+      - ./infra/postgres/01-runtime-role.sh:/docker-entrypoint-initdb.d/01-runtime-role.sh:ro
+    networks: [operational_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U slotshare_op_admin -d slotshare_operational"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  simulation:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: slotshare_sim_admin
+      POSTGRES_PASSWORD: ${SIM_ADMIN_PASSWORD:?Run npm run setup:env}
+      POSTGRES_DB: slotshare_simulation
+      APP_USER: slotshare_sim_app
+      APP_PASSWORD: ${SIM_APP_PASSWORD:?Run npm run setup:env}
+    ports: ["127.0.0.1:55433:5432"]
+    volumes:
+      - sim_data:/var/lib/postgresql
+      - ./infra/postgres/01-runtime-role.sh:/docker-entrypoint-initdb.d/01-runtime-role.sh:ro
+    networks: [simulation_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U slotshare_sim_admin -d slotshare_simulation"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  op_data:
+  sim_data:
+networks:
+  operational_net:
+    internal: true
+  simulation_net:
+    internal: true

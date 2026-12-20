@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+const expectedNode=readFileSync(new URL('../.nvmrc',import.meta.url),'utf8').trim();
+const expectedNpm=pkg.packageManager.split('@').at(-1);
+const npm=execFileSync(process.platform==='win32'?'npm.cmd':'npm',['--version'],{encoding:'utf8',shell:process.platform==='win32'}).trim();
+if(process.versions.node!==expectedNode || npm!==expectedNpm) throw Error('Use pinned Node '+expectedNode+' and npm '+expectedNpm+' for reproducibility.');
+const lock=JSON.parse(readFileSync(new URL('../package-lock.json',import.meta.url),'utf8'));
+if(!lock.packages || lock.lockfileVersion!==3) throw Error('Missing npm v3 lockfile');
+console.log('Pinned runtime and npm lockfile verified: Node '+expectedNode+', npm '+expectedNpm);

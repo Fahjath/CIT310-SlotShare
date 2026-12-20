@@ -1,0 +1,2 @@
+# Design inputs — read only
+Snapshot of integrated system design v1.1. PostgreSQL SQL here is a DESIGN REFERENCE, not migration files. Use in Step 4.2 after review/verification. Do not apply both original and revised initial DDL. OpenAPI 1.1.0 remains target contract; only liveness implemented in Step 4.1. Other 90 operations remain planned. No synthetic appointment records or accounts created here.

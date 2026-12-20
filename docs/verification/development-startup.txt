@@ -1,0 +1,1 @@
+PASS actual npm run dev frontend proxy GET /api/v1/health/live after both services start; process stopped. API may require a short startup delay while TypeScript builds.

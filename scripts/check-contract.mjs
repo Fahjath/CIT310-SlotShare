@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {API_PREFIX,LIVE_PATH,ROLE_CODES} from '@slotshare/contracts';
+const spec=JSON.parse(readFileSync(new URL('../docs/baseline/openapi-v1.1.json',import.meta.url),'utf8'));
+assert.equal(spec.info.version,'1.1.0');
+assert.equal(spec.servers[0].url, API_PREFIX);
+assert.equal(spec.paths['/health/live'].get.operationId,'liveness');
+assert.equal(LIVE_PATH,API_PREFIX+'/health/live');
+assert.deepEqual(spec.components.schemas.Health.properties.status.enum,['OK','DEGRADED','UNAVAILABLE']);
+assert.equal(spec.components.schemas.Health.additionalProperties,false);
+assert.equal(ROLE_CODES.length,5);
+assert.equal(Object.values(spec.paths).reduce((a,v)=>a+Object.keys(v).length,0),91);
+console.log('PASS canonical contract v1.1.0 snapshot, public liveness route and 91-operation inventory. Current implementation exposes 1/91 routes.');
