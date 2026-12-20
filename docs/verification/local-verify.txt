@@ -1,0 +1,179 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 verify
+> npm run preflight && npm run lint && npm run typecheck && npm run test && npm run build && npm run contract:check && node scripts/smoke-http.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 preflight
+> node scripts/preflight.mjs
+
+Pinned runtime and npm lockfile verified: Node 24.24.0, npm 11.21.3
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 lint
+> eslint .
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 typecheck
+> npm run build:packages && npm run typecheck --workspaces --if-present
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 build:packages
+> npm run build -w @slotshare/contracts && npm run build -w @slotshare/config && npm run build -w @slotshare/i18n && npm run build -w @slotshare/db
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/config@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/i18n@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/db@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/api@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @slotshare/web@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @slotshare/worker@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @slotshare/config@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @slotshare/contracts@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @slotshare/db@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @slotshare/i18n@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 test
+> npm run build:packages && vitest run
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 build:packages
+> npm run build -w @slotshare/contracts && npm run build -w @slotshare/config && npm run build -w @slotshare/i18n && npm run build -w @slotshare/db
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/config@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/i18n@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/db@0.1.0 build
+> tsc -p tsconfig.json
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /workspace/scratch/060f9d100284/slotshare
+
+
+ Test Files  5 passed (5)
+      Tests  18 passed (18)
+   Start at  23:41:25
+   Duration  405ms (import 53%, transform 37%, tests 6%, worker 4%)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 build
+> npm run build:packages && npm run build -w @slotshare/api && npm run build -w @slotshare/worker && npm run build -w @slotshare/web
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 build:packages
+> npm run build -w @slotshare/contracts && npm run build -w @slotshare/config && npm run build -w @slotshare/i18n && npm run build -w @slotshare/db
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/config@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/i18n@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/db@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/api@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/worker@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @slotshare/web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.43 kB │ gzip:  0.29 kB
+dist/assets/index-DFGPWy85.css    3.99 kB │ gzip:  1.44 kB
+dist/assets/index-DfX12Lhq.js   282.28 kB │ gzip: 88.71 kB
+
+✓ built in 178ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> slotshare@0.1.0 contract:check
+> node scripts/check-contract.mjs
+
+PASS canonical contract v1.1.0 snapshot, public liveness route and 91-operation inventory. Step 4.1 implements 1/91 routes.
+PASS real NestJS HTTP liveness, cache-control, unimplemented protected route and unsupported method rejection.

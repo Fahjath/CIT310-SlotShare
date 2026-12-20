@@ -1,0 +1,120 @@
+﻿rule_id,requirement,algorithm_ids,verification_status
+BR-USR-001,Every registered account has a unique identifier.,"ALG-13, ALG-03",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-USR-002,Every patient has a unique patient record identifier.,"ALG-13, ALG-03",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-USR-003,Only authorized administrators may assign or modify staff roles.,"ALG-13, ALG-03",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-USR-004,Patients access only their own appointment records and offers.,"ALG-13, ALG-03",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-USR-005,Doctors access assigned schedules and permitted patient scheduling information.,"ALG-13, ALG-03",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-USR-006,Receptionists perform authorized appointment operations on behalf of patients only.,"ALG-13, ALG-03",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-USR-007,Account deactivation prevents future authenticated actions without deleting valid historical records.,"ALG-13, ALG-03",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-USR-008,Administrative privileges cannot bypass mandatory booking integrity constraints.,"ALG-13, ALG-03",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-HOS-001,Every consultation service belongs to a configured specialty.,"ALG-01, ALG-02, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-HOS-002,A specialist may provide only services for which the doctor is configured as eligible.,"ALG-01, ALG-02, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-HOS-003,"Only active doctors, specialties and services may be used for new appointments.","ALG-01, ALG-02, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-HOS-004,Every consultation service has a valid positive duration.,"ALG-01, ALG-02, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-HOS-005,Every service defines required resource types and applicable restrictions.,"ALG-01, ALG-02, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-HOS-006,Configuration changes must not silently alter or delete existing confirmed appointments.,"ALG-01, ALG-02, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-001,New appointments occur within valid future working periods.,"ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-002,Appointment start precedes end.,"ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-003,Appointment duration matches configured service duration.,"ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-004,"Dynamic availability considers doctor schedules, resources and buffers.","ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-005,A doctor must not have overlapping active appointment reservations.,"ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-006,A patient must not have overlapping active appointments.,"ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-007,Confirm only when all required capacity is available.,"ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-008,Revalidate booking constraints at confirmation regardless of prior display.,"ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-009,Receptionist booking satisfies the same integrity rules as self-booking.,"ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-SCH-010,Reject prohibited appointment status transitions.,"ALG-02, ALG-03, ALG-04",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RES-001,Reserve all resources required by the consultation service.,"ALG-02, ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RES-002,Exclusive resources must not be reserved for overlapping intervals.,"ALG-02, ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RES-003,Resources must remain available for the complete required reservation interval.,"ALG-02, ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RES-004,Include required buffers in applicable reservations.,"ALG-02, ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RES-005,Temporary offers protect their required capacity against conflicting bookings.,"ALG-02, ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RES-006,Availability changes invalidate affected offers and flag confirmed bookings for review.,"ALG-02, ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RES-007,Release or transfer reservations only through valid transactional operations.,"ALG-02, ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RES-008,"Intervals use a consistent start-inclusive, end-exclusive convention [start, end).","ALG-02, ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-CAN-001,Self-service cancellation is permitted only for eligible booked appointments before the applicable cut-off.,"ALG-04, ALG-08, ALG-11",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-CAN-002,Authorized staff may record permitted cancellations and reasons.,"ALG-04, ALG-08, ALG-11",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-CAN-003,Cancellation and release of applicable reservations are atomic.,"ALG-04, ALG-08, ALG-11",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-CAN-004,Trigger recovery only if required resources remain available.,"ALG-04, ALG-08, ALG-11",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-CAN-005,Doctor or equipment unavailability must not create a recoverable slot using the unavailable resource.,"ALG-04, ALG-08, ALG-11",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-CAN-006,Each cancellation generates at most one logical recovery event.,"ALG-04, ALG-08, ALG-11",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-CAN-007,Completed and no-show appointments cannot become ordinary cancellations.,"ALG-04, ALG-08, ALG-11",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-CAN-008,Retain cancelled history according to the applicable retention policy.,"ALG-04, ALG-08, ALG-11",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RSC-001,Patient-initiated rescheduling only for eligible booked appointments.,"ALG-03, ALG-04, ALG-05, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RSC-002,Original booking remains valid until replacement succeeds.,"ALG-03, ALG-04, ALG-05, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RSC-003,Replacement confirmation and original reservation release are atomic.,"ALG-03, ALG-04, ALG-05, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RSC-004,Failed replacement cannot cancel or modify the original valid booking.,"ALG-03, ALG-04, ALG-05, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RSC-005,Replacement satisfies all relevant constraints.,"ALG-03, ALG-04, ALG-05, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RSC-006,Successful rescheduling preserves the link between original and replacement records.,"ALG-03, ALG-04, ALG-05, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RSC-007,Released original capacity may initiate a new recovery event when eligible.,"ALG-03, ALG-04, ALG-05, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-RSC-008,Earlier waitlist offers start before the linked existing appointment.,"ALG-03, ALG-04, ALG-05, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-001,Participation requires recorded patient consent.,"ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-002,Every active entry identifies a patient and eligible consultation service.,"ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-003,No duplicate active entries for the same consultation request.,"ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-004,Patient may specify required doctor or explicitly permitted alternatives.,"ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-005,"Matching respects acceptable dates, time windows and minimum notice.","ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-006,"Paused, withdrawn, fulfilled and expired entries do not participate in matching.","ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-007,Declining or ignoring an offer does not automatically penalize waiting priority.,"ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-008,Fulfillment closes the corresponding entry and revokes obsolete related offers.,"ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-009,Entry expires when the latest acceptable appointment time passes.,"ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-WLT-010,"When linked appointment is independently cancelled, rescheduled or completed, reconcile or pause the entry before matching.","ALG-05, ALG-06, ALG-08, ALG-09",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-001,"Only active, consented, non-expired entries are eligible.","ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-002,Released opportunity matches requested service and eligibility restrictions.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-003,Alternative doctors require explicit consent and service compatibility.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-004,Date/time satisfies declared availability.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-005,Patient has no conflicting appointments or active recovery offers.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-006,Opportunity provides sufficient notice and required preparation time.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-007,Required resources remain valid at offer creation and acceptance.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-008,Rank only eligible candidates.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-009,Ranking considers waiting duration and declared preference compatibility.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-010,Fairness protection prevents indefinite overtaking of compatible long-waiting candidates by newer candidates.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-011,Resolve equal ranks deterministically.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-012,Record eligibility and ranking reasons.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-MAT-013,Never infer clinical urgency independently or use unrelated personal characteristics to determine access.,"ALG-06, ALG-07, ALG-08",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-001,Only the highest-ranked currently eligible candidate may receive the next sequential offer.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-002,Maximum one active offer per recovery opportunity.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-003,Maximum one active recovery offer per patient.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-004,"Unique offer identifier, creation and expiration timestamps.","ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-005,Active offer exclusively holds required capacity.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-006,Acceptance only by intended patient or authorized staff with recorded patient consent.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-007,Reject acceptance at or after expiry.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-008,"Declined, expired or revoked holds are released.","ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-009,Unanswered offers expire automatically.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-010,Do not repeat offers to the same patient for the same recovery event after decline or timeout.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-011,Next candidate only after previous offer becomes inactive.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-012,Use authoritative server-side time for validity.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-OFR-013,Do not create an offer if valid response window is below the configured minimum.,"ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-001,Recovery originates in valid released capacity.,"ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-002,Revalidate resources before each offer.,"ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-003,"Acceptance revalidates ownership, status, expiry, patient eligibility and resources.","ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-004,"Appointment creation, resource allocation, offer consumption and waitlist fulfillment form one logical database transaction.","ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-005,"When replacing an existing appointment, its release forms part of the same successful transaction.","ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-006,Roll back all associated booking changes on failure.,"ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-007,"Repeated events, acceptance requests and jobs must not create duplicate booking effects.","ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-008,"Terminate recovery when filled, invalid, no candidates remain or no valid response window remains.","ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-009,Do not announce successful booking before commit.,"ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-REC-010,Notification failure does not reverse a valid confirmed booking.,"ALG-03, ALG-08, ALG-09, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-NOS-001,Attendance confirmation is separate from booking status.,"ALG-04, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-NOS-002,Reminders follow configured schedules.,"ALG-04, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-NOS-003,No response to reminders must not automatically cancel a confirmed booking.,"ALG-04, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-NOS-004,Unconfirmed appointments may be flagged for authorized review.,"ALG-04, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-NOS-005,No-show recorded only after applicable grace period for booked patient not checked in.,"ALG-04, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-NOS-006,Checked-in patients cannot be classified as no-shows.,"ALG-04, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-NOS-007,Elapsed slots cannot count as recoverable cancellations.,"ALG-04, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-NOS-008,Historical no-show information must not automatically deny future appointment access.,"ALG-04, ALG-10",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-ANA-001,Report cancellations and no-shows separately.,"ALG-11, ALG-12",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-ANA-002,Only committed release events with valid recoverable capacity and sufficient notice enter the eligible recovery denominator.,"ALG-11, ALG-12",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-ANA-003,Count a recovery opportunity as waitlist-recovered at most once when its offered replacement booking commits.,"ALG-11, ALG-12",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-ANA-004,Repeated events and duplicates cannot inflate analytics.,"ALG-11, ALG-12",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-ANA-005,Utilization uses defined available resource time and valid occupied or reserved time.,"ALG-11, ALG-12",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-ANA-006,Report booked utilization separately from actual attendance utilization.,"ALG-11, ALG-12",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-ANA-007,Compare algorithms with equivalent eligibility rules and controlled inputs.,"ALG-11, ALG-12",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-ANA-008,"Label simulation results as simulation-based, not real hospital outcomes.","ALG-11, ALG-12",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-LOC-001,Supported languages are English (en) and Tamil (ta); English is the initial default and fallback for missing or unsupported language values.,"ALG-10, ALG-13",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-LOC-002,"Guests retain non-sensitive browser locale; signed-in users resolve their own saved preference, not the last account on a shared device. Logout clears account-specific session state.","ALG-10, ALG-13",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-LOC-003,The patient notification locale is the patient's effective selected language. Assisted registration may record an explicitly stated preference; authorized edits are logged. A linked patient profile and user account resolve one effective patient language; never infer from name or receptionist locale.,"ALG-10, ALG-13",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-LOC-004,"Switching language changes presentation and applicable preference only; it does not reset offers, clocks, eligibility, appointment states, bookings, reservations, waiting priority, consent or security permissions.","ALG-10, ALG-13",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-LOC-005,"System-generated labels and messages may be localized; canonical codes, entity IDs, timestamps, scores and research/export data are language-independent. Preserve original user-entered names and free text without automatic translation.","ALG-10, ALG-13",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-LOC-006,"Resolve and record the recipient locale and rendered message at new notification creation; use existing consent, event and channel rules. Changing locale does not send, duplicate or retroactively alter notifications.","ALG-10, ALG-13",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-LOC-007,"Retries retain the original logical notification identity, resolved language and message content; do not re-resolve locale or create duplicate effects.","ALG-10, ALG-13",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-LOC-008,Missing translations use English fallback and a privacy-minimized diagnostic; fallback cannot count as translation completion. Mandatory demo catalogue labels and built-in templates require both languages before release.,"ALG-10, ALG-13",DESIGN_MAPPED_NOT_RUNTIME_TESTED
+BR-LOC-009,"Optional customized templates cannot bypass permissions, notification eligibility or mandatory placeholders; if implemented, invalid customization is rejected and valid built-in templates remain available.","ALG-10, ALG-13",DESIGN_MAPPED_NOT_RUNTIME_TESTED

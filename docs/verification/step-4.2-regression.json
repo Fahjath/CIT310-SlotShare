@@ -1,0 +1,15 @@
+{
+  "node": "24.24.0",
+  "npm": "11.21.3",
+  "npm_run_verify": "PASS",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "unit_tests": {"passed": 18, "failed": 0},
+  "production_build": "PASS",
+  "api_contract_and_http_smoke": "PASS",
+  "browser_tests": {"passed": 4, "failed": 0, "browser": "local compatible Chromium executable"},
+  "npm_audit": {"info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0},
+  "native_database_checks": {"passed": 48, "failed": 0},
+  "docker_compose": "CONFIGURED_NOT_EXECUTED",
+  "remote_ci": "CONFIGURED_NOT_EXECUTED"
+}
