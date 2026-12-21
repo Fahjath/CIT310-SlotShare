@@ -10,3 +10,6 @@ test-results/
 *.tsbuildinfo
 .pg-local/
 .DS_Store
+
+# Local npm download cache
+.npm-cache/
